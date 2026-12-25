@@ -17,4 +17,14 @@ def ping(host):
         elif "rtt" in line:
             avg = float(line.split('/')[4])
     return loss, avg
-print(ping("192.0.2.1"))
+
+def router():
+    result = subprocess.run(
+        ["ip", "route", "show", "default"],
+        capture_output=True,
+        text=True,
+    )
+    ip = None
+    if result.stdout:
+        ip = result.stdout.split()[2]
+    return ip
