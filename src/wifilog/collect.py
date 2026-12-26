@@ -28,3 +28,13 @@ def router():
     if result.stdout:
         ip = result.stdout.split()[2]
     return ip
+
+def sample():
+    address = router()
+    if address:
+        r_loss, r_avg = ping(address)
+    else:
+        r_avg = None
+        r_loss = 100
+    net_loss, net_avg = ping("1.1.1.1")
+    return r_loss,r_avg,net_loss,net_avg
