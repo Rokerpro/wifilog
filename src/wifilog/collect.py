@@ -38,3 +38,12 @@ def sample():
         r_loss = 100
     net_loss, net_avg = ping("1.1.1.1")
     return r_loss,r_avg,net_loss,net_avg
+
+def signal():
+    path = "/proc/net/wireless"
+    level = None
+    with open(path,"r")as file:
+        for line in file:
+            if "wlp2s0" in line:
+                level = float(line.split()[3])
+        return level
