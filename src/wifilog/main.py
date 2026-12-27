@@ -6,7 +6,8 @@ from wifilog.store import latest, connect, record
 from wifilog.verdict import verdict
 
 def draw(stdscr):
-    curses.init_pair(1,curses.COLOR_RED, curses.COLOR_BLACK)
+    curses.init_pair(1,196, curses.COLOR_BLACK)
+    curses.init_pair(2,46, curses.COLOR_BLACK)
     stdscr.timeout(100)
     db = connect()
     while True:
@@ -19,7 +20,11 @@ def draw(stdscr):
             stdscr.addstr(0, 0, f"{name}   {level} dBm")
             stdscr.addstr(1, 0, f"router   loss {r_loss:.0f}%  {r_avg} ms")
             stdscr.addstr(2, 0, f"internet   loss {net_loss:.0f}% {net_avg} ms")
-            stdscr.addstr(3,0, verdict(r_loss, r_avg, net_loss, net_avg))
+            result = verdict(r_loss, r_avg, net_loss, net_avg)
+            if result =="OK":
+                stdscr.addstr(3,0, result, curses.color_pair(2))
+            else:
+                stdscr.addstr(3,0, result, curses.color_pair(1))
 
         stdscr.refresh()
         a = stdscr.getch()
