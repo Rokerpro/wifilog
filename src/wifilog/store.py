@@ -27,4 +27,6 @@ def record():
 
 def latest(db):
     return db.execute("SELECT * FROM sample ORDER BY time DESC LIMIT 1").fetchone()
-    
+
+def history(db):
+    return db.execute("SELECT r_avg, net_avg FROM sample ORDER BY time DESC LIMIT 60").fetchall()[::-1]
