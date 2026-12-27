@@ -63,4 +63,3 @@ def ssid():
         if line.startswith("yes"):
             name = line.split(":",1)[1]
     return name
-print(sample())
