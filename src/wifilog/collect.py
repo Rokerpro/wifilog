@@ -47,3 +47,16 @@ def signal():
             if "wlp2s0" in line:
                 level = float(line.split()[3])
         return level
+
+def ssid():
+    name = None
+    result = subprocess.run(
+        ["nmcli", "-t","-f","active,ssid", "dev", "wifi", "list","--rescan", "no"],
+        capture_output=True,
+        text=True,
+        )
+    lines = result.stdout.splitlines()
+    for line in lines:
+        if line.startswith("yes"):
+            name = line.split(":",1)[1]
+    return name
