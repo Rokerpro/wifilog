@@ -1,6 +1,8 @@
 import curses
 from curses import wrapper
 import time
+import sys
+from wifilog.store import record
 
 def draw(stdscr):
     curses.init_pair(1,curses.COLOR_RED, curses.COLOR_BLACK)
@@ -19,4 +21,7 @@ def draw(stdscr):
         elif a==ord("q"):
             break
 def main():
-    wrapper(draw)
+    if "record" in sys.argv:
+        record()
+    else:
+        wrapper(draw)
