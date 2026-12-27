@@ -1,5 +1,5 @@
 import subprocess
-
+import time
 
 def ping(host):
     result = subprocess.run(
@@ -30,6 +30,9 @@ def router():
     return ip
 
 def sample():
+    period = time.time()
+    network = ssid()
+    level = signal()
     address = router()
     if address:
         r_loss, r_avg = ping(address)
@@ -37,7 +40,7 @@ def sample():
         r_avg = None
         r_loss = 100
     net_loss, net_avg = ping("1.1.1.1")
-    return r_loss,r_avg,net_loss,net_avg
+    return period, network, level,r_loss,r_avg,net_loss,net_avg
 
 def signal():
     path = "/proc/net/wireless"
@@ -60,3 +63,4 @@ def ssid():
         if line.startswith("yes"):
             name = line.split(":",1)[1]
     return name
+print(sample())
