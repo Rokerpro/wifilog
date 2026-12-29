@@ -7,8 +7,10 @@ from wifilog.verdict import verdict
 from wifilog.graph import graph
 
 def draw(stdscr):
-    curses.init_pair(1,196, curses.COLOR_BLACK)
-    curses.init_pair(2,46, curses.COLOR_BLACK)
+    curses.use_default_colors()
+    curses.curs_set(0)
+    curses.init_pair(1,196, -1)
+    curses.init_pair(2,46, -1)
     stdscr.timeout(100)
     db = connect()
     while True:
@@ -23,7 +25,7 @@ def draw(stdscr):
             when, name, level, r_loss, r_avg, net_loss, net_avg = row
             stdscr.addstr(0, 0, f"{name}   {level} dBm")
             stdscr.addstr(1, 0, f"router   loss {r_loss:.0f}%  {r_avg} ms")
-            stdscr.addstr(2, 0, f"internet   loss {net_loss:.0f}% {net_avg} ms")
+            stdscr.addstr(2, 0, f"internet loss {net_loss:.0f}%  {net_avg} ms")
             result = verdict(r_loss, r_avg, net_loss, net_avg)
             if result =="OK":
                 stdscr.addstr(3,0, result, curses.color_pair(2))
