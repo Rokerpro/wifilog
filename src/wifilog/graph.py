@@ -9,4 +9,3 @@ def graph(values):
             ping = int((ping/100)*7)
             text += BLOCKS[ping]
     return text
-print(graph([2, 30, 56, 100, 300, None]))
