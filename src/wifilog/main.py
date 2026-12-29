@@ -2,8 +2,9 @@ import curses
 from curses import wrapper
 import time
 import sys
-from wifilog.store import latest, connect, record
+from wifilog.store import latest, connect, record, history
 from wifilog.verdict import verdict
+from wifilog.graph import graph
 
 def draw(stdscr):
     curses.init_pair(1,196, curses.COLOR_BLACK)
@@ -25,6 +26,11 @@ def draw(stdscr):
                 stdscr.addstr(3,0, result, curses.color_pair(2))
             else:
                 stdscr.addstr(3,0, result, curses.color_pair(1))
+            pings = history(db)
+            router_pings = [pair[0] for pair in pings]
+            stdscr.addstr(5, 0, "router   " + graph(router_pings))
+            net_pings = [pair[1] for pair in pings]
+            stdscr.addstr(6, 0, "internet " + graph(net_pings))
 
         stdscr.refresh()
         a = stdscr.getch()
