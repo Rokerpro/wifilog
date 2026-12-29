@@ -13,8 +13,11 @@ def draw(stdscr):
     db = connect()
     while True:
         stdscr.erase()
+        height, width = stdscr.getmaxyx()
         row = latest(db)
-        if row is None:
+        if height<8 or width<70:
+            stdscr.addstr(0,0, "window too small")
+        elif row is None:
             stdscr.addstr(0,0, "No data yet - run: wifilog record")
         else:
             when, name, level, r_loss, r_avg, net_loss, net_avg = row
