@@ -58,3 +58,7 @@ The window needs to be at least 75 columns by 12 rows.
 ## Your data
 
 Samples are saved in `~/wifilog.db` on your computer, including your WiFi name. wifilog doesn't upload them anywhere. Delete the file to start over.
+
+## License
+
+[MIT](LICENSE)

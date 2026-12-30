@@ -3,6 +3,8 @@ name = "wifilog"
 version = "0.1.0"
 description = "A terminal WiFi logger that tells you whether slow internet is your WiFi or your ISP"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "rokermhr", email = "114897019+Rokerpro@users.noreply.github.com" }
 ]
