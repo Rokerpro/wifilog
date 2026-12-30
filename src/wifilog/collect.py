@@ -47,7 +47,7 @@ def signal():
     level = None
     with open(path,"r")as file:
         for line in file:
-            if "wlp2s0" in line:
+            if ":" in line:
                 level = float(line.split()[3])
         return level
 
