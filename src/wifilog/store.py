@@ -30,3 +30,8 @@ def latest(db):
 
 def history(db):
     return db.execute("SELECT r_avg, net_avg FROM sample ORDER BY time DESC LIMIT 60").fetchall()[::-1]
+
+def hourly(db):
+    return db.execute("""SELECT strftime('%H', time, 'unixepoch', 'localtime') AS hour, AVG(net_avg)
+FROM sample GROUP BY hour ORDER BY hour""").fetchall()
+
