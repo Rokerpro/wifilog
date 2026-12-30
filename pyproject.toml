@@ -1,7 +1,7 @@
 [project]
 name = "wifilog"
 version = "0.1.0"
-description = "Add your description here"
+description = "A terminal WiFi logger that tells you whether slow internet is your WiFi or your ISP"
 readme = "README.md"
 authors = [
     { name = "rokermhr", email = "114897019+Rokerpro@users.noreply.github.com" }
